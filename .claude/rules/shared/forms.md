@@ -1,6 +1,7 @@
 ---
 paths:
   - "**/+page.server.ts"
+  - "**/app/routes/**/*.{ts,tsx}"
   - "**/*form*.svelte"
   - "**/*form*.tsx"
   - "**/*form*.ts"
@@ -10,7 +11,7 @@ paths:
 
 # Forms
 
-Server form actions (SvelteKit actions, or React Router `action` exports) validated with Zod. Which form library a repo uses (plain `request.formData()` or superforms) is set in the repo's own `forms.md` — follow that, and do not mix the two without a reason.
+Server form actions (SvelteKit actions, or React Router `action` exports) validated with Zod. Which form library a repo uses (plain `request.formData()` or superforms) is set in the repo's `CLAUDE.md` (or its own forms rule) — follow that, and do not mix the two without a reason.
 
 ## Validation
 
@@ -46,5 +47,5 @@ first get fixed when you touch them.)
 
 ## Which form library
 
-The repo's own `forms.md` names it; follow the repo. A new repo starts with
+The repo's `CLAUDE.md` (or its own forms rule) names it; follow the repo. A new repo starts with
 plain `formData` + Zod.
