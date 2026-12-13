@@ -23,7 +23,8 @@ SCHEMA_PATTERNS = [
     (r'\.dropTable\s*\(', 'dropTable() in schema - generates DROP TABLE migration'),
 ]
 
-MIGRATION_PATHS = ['migrations/', 'packages/db/migrations/']
+# drizzle/ is drizzle-kit's default output folder.
+MIGRATION_PATHS = ['migrations/', 'drizzle/']
 SCHEMA_PATHS = ['schema/', 'packages/db/schema/']
 
 

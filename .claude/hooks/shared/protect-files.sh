@@ -14,7 +14,9 @@ case "$name" in
     echo "Blocked: $f is a lockfile. Run the package manager (pnpm install/add/remove) instead." >&2; exit 2 ;;
 esac
 
-if [[ "$f" == */migrations/*.sql && -e "$f" ]]; then
+# A migration just made by `pnpm db:generate` is not committed yet and may still get hand-written SQL.
+if [[ ( "$f" == */migrations/*.sql || "$f" == */drizzle/*.sql ) && -e "$f" ]] \
+  && git -C "$(dirname "$f")" ls-files --error-unmatch "$f" >/dev/null 2>&1; then
   echo "Blocked: $f is an existing migration that may already be applied. Never edit an applied migration. Change the Drizzle schema and generate a new migration with the repo's own command (usually 'pnpm db:generate'; see the repo's CLAUDE.md/AGENTS.md)." >&2
   exit 2
 fi
