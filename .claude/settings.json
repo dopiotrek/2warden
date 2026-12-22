@@ -22,6 +22,8 @@
 		"/Users/piotrek/.claude/rules/docs-conventions.md",
 		"/Users/piotrek/.claude/rules/factory-workflow.md",
 		"/Users/piotrek/.claude/rules/ambition.md",
+		"/Users/piotrek/.claude/rules/ui-patterns.md",
+		"/Users/piotrek/.claude/rules/agent-first.md",
 		"/Users/piotrek/repos/system/dotclaude/rules/svelte5.md",
 		"/Users/piotrek/repos/system/dotclaude/rules/forms.md",
 		"/Users/piotrek/repos/system/dotclaude/rules/tailwind.md",
@@ -32,7 +34,9 @@
 		"/Users/piotrek/repos/system/dotclaude/rules/comments.md",
 		"/Users/piotrek/repos/system/dotclaude/rules/docs-conventions.md",
 		"/Users/piotrek/repos/system/dotclaude/rules/factory-workflow.md",
-		"/Users/piotrek/repos/system/dotclaude/rules/ambition.md"
+		"/Users/piotrek/repos/system/dotclaude/rules/ambition.md",
+		"/Users/piotrek/repos/system/dotclaude/rules/ui-patterns.md",
+		"/Users/piotrek/repos/system/dotclaude/rules/agent-first.md"
 	],
 	"hooks": {
 		"PreToolUse": [
