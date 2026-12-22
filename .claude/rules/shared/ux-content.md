@@ -58,7 +58,8 @@ Text inside the app. A repo's own marketing-copy doc wins for public pages.
 
 ## Mobile layout
 
-- Minimum font size **16px**.
+- Form fields at least **16px**: below that, iOS zooms the page. Other sizes:
+  `ui-scale.md`.
 - Key facts (status, amounts, main actions) visible without scrolling.
 - Content-heavy pages start with a short summary or lead value.
 - Prefer bullets, subheadings and short paragraphs over long prose.

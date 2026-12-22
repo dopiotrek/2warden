@@ -37,6 +37,7 @@ per screen. The repo's own layout doc or UI rule names the page to copy and wins
 
 - Menu entries are the things people work with (Projects, Invoices), not
   actions and not teams. Around seven at most. Settings hold what changes rarely.
+- Before a new page or menu row: `simple-by-default.md`.
 - One thing, two pages: a list and a record. Do not add a third place that shows
   the same thing.
 - Every record, tab and filter has its own URL, so a person or an agent can link
@@ -48,6 +49,71 @@ per screen. The repo's own layout doc or UI rule names the page to copy and wins
   both in one form.
 - After create: open the new record. After edit: stay. After delete: go to the list.
 - Prefer archive with a way back over delete with a warning.
+- A page or row action that cannot run for this record or this person is not
+  shown. A choice in a picker or list that cannot be taken stays visible but
+  disabled, with the reason in a few words.
+
+## Waiting
+
+- A skeleton or spinner appears only after 200ms and then stays at least 400ms,
+  so it never flashes.
+- Skeleton when the coming layout is known; give it the size of the content.
+  Spinner inside the region when it is not. Never the whole page for one part.
+- Every wait ends in one of three: the content, an empty state, or an error with
+  "Try again". A spinner never stays after a failure.
+- Longer than 10 seconds: say what is happening in the user's words and which
+  step it is ("Step 2 of 4"). Offer Cancel, or let the person leave and tell
+  them when it is done.
+- Edit in place and a single switch show the new value at once. If saving fails,
+  the old value comes back with the reason.
+
+## Commands and shortcuts
+
+- Every action has a visible control. A shortcut is a second way, never the
+  only one.
+- Show the shortcut where the action is: in the tooltip of its button and at the
+  end of its menu row.
+- In an app with a command menu: `Mod+K` opens and closes it on every page and
+  puts focus back where it was. Every page button is also a command, in the
+  same words.
+- A command is found by other words too ("archive" finds "Mark done"), and the
+  result shows our word.
+
+## Lists and tables
+
+- The first column is the name and opens the record. Never an ID.
+- A filter that is on shows above the table, with one control that clears all.
+- Hidden columns show as a count on the control that brings them back.
+- Numbers and amounts line up right with `tabular-nums`, text lines up left,
+  nothing is centred.
+- A table taller than the screen keeps its head in view.
+- Bulk actions appear in one bar when rows are selected, not before.
+
+## Charts
+
+Which numbers go on a dashboard: `simple-by-default.md`.
+
+- At most 4 lines, 4 parts in a stack, 4 bars in a group. More is a table.
+- The value axis of a bar chart is never cut. No second value axis.
+- No pie with more than 5 parts, or with parts of similar size: use bars.
+- Label lines and parts directly. A legend only when that does not fit.
+- One series keeps one colour on every chart of the page.
+- A chart has a title that says what it shows, and a text alternative.
+
+## An agent at work
+
+What to show and what to leave out: `simple-by-default.md`, "AI: no workflow
+theater".
+
+- Each step of an agent has a look for every state: running, waiting for a
+  yes, done, failed, refused. A state without a look shows nothing, and the
+  person thinks it hangs.
+- A question or an approval that waits takes the place of the message box until
+  it is answered.
+- Stop is in reach for the whole run. Decide and say what it does: what is
+  finished stays, and the step in flight is cancelled or completes.
+- A run that fails halfway says what was done and what was not, and offers to
+  go on from there.
 
 ## A case that is not here
 

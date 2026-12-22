@@ -46,7 +46,7 @@ file lists only the choices we made on top of them, or where we are stricter.
 
 - Hit area at least **44×44 CSS px** for every interactive element. This is
   stricter than AA on purpose.
-- Body text line height at least **1.5×** the font size; paragraph spacing at
+- Text of more than two lines: line height at least **1.5×** the font size; paragraph spacing at
   least 1.5× the line height.
 - Left-align body text. Never justify it.
 - Accessible names (`aria-label`, alt text) stay short: screen reader users hear
