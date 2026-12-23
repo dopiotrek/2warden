@@ -22,6 +22,8 @@ repo — look them up in the repo's theme CSS. Repo rules win on a conflict.
 - Animate only `transform` and `opacity`. Never `top`, `left`, `width`,
   `margin` or `padding`.
 - No `transition-all`. It picks up layout properties.
+- Something the person can reverse halfway (a panel, a toggle, a hover) uses a
+  transition, not a keyframe animation: a transition can turn around.
 - Tailwind v4 `translate-*` utilities set the `translate` property, not
   `transform`. A keyframe that writes `transform` composes with them. So do
   not convert a `translate-*` centring to a `transform` utility — the
@@ -36,7 +38,16 @@ repo — look them up in the repo's theme CSS. Repo rules win on a conflict.
 - Entrances and state changes decelerate (an ease-out curve). Use the repo's
   named curve, not Tailwind's stock `ease-out`, where the repo defines one.
 - Stagger related elements so the eye follows one thing at a time. Keep each
-  step at 100ms or less. Never delay interaction feedback.
+  step at 100ms or less and the whole sequence at 500ms or less. Never delay
+  interaction feedback.
+- An exit is 50 to 100ms shorter than its entrance.
+- An action started from the keyboard (a shortcut, the command menu) does not
+  animate.
+- The first tooltip waits a moment. While one is open, the next opens at once,
+  with no animation.
+- A repo with no duration tokens adds them before it animates. Start from 100ms
+  for press and hover, 150ms for a menu or popover, 250ms for a dialog, sheet or
+  panel. Nothing on an app screen takes longer than 400ms.
 
 ## Where animations live
 

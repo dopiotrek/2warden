@@ -23,6 +23,8 @@
 		"/Users/piotrek/.claude/rules/factory-workflow.md",
 		"/Users/piotrek/.claude/rules/ambition.md",
 		"/Users/piotrek/.claude/rules/ui-patterns.md",
+		"/Users/piotrek/.claude/rules/ui-scale.md",
+		"/Users/piotrek/.claude/rules/simple-by-default.md",
 		"/Users/piotrek/.claude/rules/agent-first.md",
 		"/Users/piotrek/repos/system/dotclaude/rules/svelte5.md",
 		"/Users/piotrek/repos/system/dotclaude/rules/forms.md",
@@ -36,6 +38,8 @@
 		"/Users/piotrek/repos/system/dotclaude/rules/factory-workflow.md",
 		"/Users/piotrek/repos/system/dotclaude/rules/ambition.md",
 		"/Users/piotrek/repos/system/dotclaude/rules/ui-patterns.md",
+		"/Users/piotrek/repos/system/dotclaude/rules/ui-scale.md",
+		"/Users/piotrek/repos/system/dotclaude/rules/simple-by-default.md",
 		"/Users/piotrek/repos/system/dotclaude/rules/agent-first.md"
 	],
 	"hooks": {

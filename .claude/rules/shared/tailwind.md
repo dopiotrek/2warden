@@ -60,7 +60,8 @@ off an element instead.
 
 - `text-balance` on headings, `text-pretty` on body text.
 - `tabular-nums` on all numeric data. `font-mono` for ids and codes.
-- Do not change `tracking-*` unless asked.
+- Sizes, weights, line heights and spacing: `ui-scale.md`. Do not change
+  `tracking-*` beyond it.
 
 ## Values and elevation
 
