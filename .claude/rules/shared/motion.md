@@ -8,12 +8,23 @@ paths:
 
 # Motion
 
-Shared motion rules. Duration and easing token names and values are per
-repo — look them up in the repo's theme CSS. Repo rules win on a conflict.
+Shared motion rules. They follow Emil Kowalski's approach (emilkowal.ski).
+Where a design system or a library default says something else, his view wins.
+Duration and easing token names and values are per repo — look them up in the
+repo's theme CSS. Repo rules win on a conflict.
 
 ## When to animate
 
 - Default to no animation. Decoration is never a reason.
+- Ask how often people see it. Hundreds of times a day (a shortcut, the command
+  menu, moving through a list): never. Tens of times a day (hover, a menu
+  people live in): remove it or make it very small. Now and then (a dialog, a
+  sheet, a toast): the standard animation. Rarely (first run, a success
+  moment): it may delight.
+- An action started from the keyboard does not animate.
+- Every animation answers "why does this move?": it shows where something came
+  from or went, shows a change of state, confirms a press, or stops a jump.
+  "It looks good" is no answer for something people see often.
 - Bias functional: short and clean deep in a flow. Expressive motion belongs
   at entry points and needs a reason.
 
@@ -22,8 +33,20 @@ repo — look them up in the repo's theme CSS. Repo rules win on a conflict.
 - Animate only `transform` and `opacity`. Never `top`, `left`, `width`,
   `margin` or `padding`.
 - No `transition-all`. It picks up layout properties.
-- Something the person can reverse halfway (a panel, a toggle, a hover) uses a
-  transition, not a keyframe animation: a transition can turn around.
+- Something the person can reverse halfway (a panel, a toggle, a hover) or
+  trigger fast in a row (toasts) uses a transition, not a keyframe animation:
+  a transition can turn around, a keyframe starts again from zero. The
+  `animate-in` and `animate-out` classes that come with a shadcn component stay
+  as they are.
+- An enter state uses `@starting-style` or Base UI's `data-starting-style`, not
+  a "mounted" flag set in an effect.
+- Nothing enters from `scale(0)`. Start at `scale(0.95)` or more, with opacity 0.
+- A popover, menu or tooltip grows from its trigger:
+  `transform-origin: var(--transform-origin)` in Base UI. A dialog stays centred.
+- A pressable element scales to 0.97 while it is pressed.
+- Closing mirrors opening: an element leaves by the way it came in.
+- Motion that is known in advance is CSS. A library (Motion) is for drags,
+  gestures and layout changes.
 - Tailwind v4 `translate-*` utilities set the `translate` property, not
   `transform`. A keyframe that writes `transform` composes with them. So do
   not convert a `translate-*` centring to a `transform` utility — the
@@ -31,23 +54,35 @@ repo — look them up in the repo's theme CSS. Repo rules win on a conflict.
 
 ## Timing
 
+- UI motion stays under 300ms. A sheet or drawer may take up to 500ms.
 - Routine interaction feedback (hover, focus, press, toggle) stays at or
   under 200ms.
 - Use the repo's named `duration-*` and `ease-*` utilities. Never arbitrary
   `duration-[Xms]` or an inline `cubic-bezier(…)`.
-- Entrances and state changes decelerate (an ease-out curve). Use the repo's
-  named curve, not Tailwind's stock `ease-out`, where the repo defines one.
-- Stagger related elements so the eye follows one thing at a time. Keep each
-  step at 100ms or less and the whole sequence at 500ms or less. Never delay
-  interaction feedback.
-- An exit is 50 to 100ms shorter than its entrance.
-- An action started from the keyboard (a shortcut, the command menu) does not
-  animate.
+- A repo with no duration tokens adds them before it animates, from these
+  ranges: press 100 to 160ms, tooltip and small popover 125 to 200ms, menu and
+  select 150 to 250ms, dialog 200 to 300ms.
+- Easing follows what happens. Entering or leaving: ease-out. Moving or
+  changing shape on screen: ease-in-out. Hover and colour: `ease`. Constant
+  motion (a progress bar): linear. Never ease-in: it starts slow, at the moment
+  the person is watching.
+- The stock CSS curves are too weak. Use the repo's named curves. A repo with
+  none starts from `cubic-bezier(0.23, 1, 0.32, 1)` (out),
+  `cubic-bezier(0.77, 0, 0.175, 1)` (in-out) and
+  `cubic-bezier(0.32, 0.72, 0, 1)` (drawer), as tokens.
+- An exit is faster than its entrance.
+- Stagger related elements so the eye follows one thing at a time: 30 to 80ms
+  between items, 500ms or less for the whole sequence. It never delays
+  interaction feedback and never blocks a click.
 - The first tooltip waits a moment. While one is open, the next opens at once,
-  with no animation.
-- A repo with no duration tokens adds them before it animates. Start from 100ms
-  for press and hover, 150ms for a menu or popover, 250ms for a dialog, sheet or
-  panel. Nothing on an app screen takes longer than 400ms.
+  with no animation (`data-instant` in Base UI).
+- A spring is for a drag that has speed, or a gesture that can turn around. Set
+  it by duration and bounce. Avoid bounce in most UI: `bounce: 0`, because
+  Motion's own default is 0.25. Where it fits (drag to dismiss, a rare playful
+  moment) keep it between 0.1 and 0.3.
+
+Building or reviewing one: the `animate`, `review-animations` and
+`emil-design-eng` skills.
 
 ## Where animations live
 

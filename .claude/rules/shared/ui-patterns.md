@@ -66,6 +66,7 @@ per screen. The repo's own layout doc or UI rule names the page to copy and wins
   them when it is done.
 - Edit in place and a single switch show the new value at once. If saving fails,
   the old value comes back with the reason.
+- A refresh keeps what is on screen until the new data is there.
 
 ## Commands and shortcuts
 
@@ -99,6 +100,17 @@ Which numbers go on a dashboard: `simple-by-default.md`.
 - Label lines and parts directly. A legend only when that does not fit.
 - One series keeps one colour on every chart of the page.
 - A chart has a title that says what it shows, and a text alternative.
+- A period that is not over yet (today, this month) looks different: a dashed
+  line or a lighter bar.
+
+## Dashboard tiles
+
+- Filters for the whole dashboard sit in one bar at the top. A filter on one
+  tile can only narrow them. A tile that ignores a dashboard filter says so.
+- Each tile loads and fails by itself. An error replaces that tile only, with
+  "Try again".
+- Show when the data was last updated. One time for the dashboard; one per tile
+  only when they differ.
 
 ## An agent at work
 
@@ -114,6 +126,23 @@ theater".
   finished stays, and the step in flight is cancelled or completes.
 - A run that fails halfway says what was done and what was not, and offers to
   go on from there.
+- A statement taken from a source shows that source beside it, named by its
+  title, and the link opens the part that says it. Never a bare "Source" at the
+  end: people rarely open them.
+- When an answer used something remembered about the person, it says what, and
+  the person can remove it there.
+- Where runs are listed, the order is what needs the person: waiting for an
+  answer, ready to check, running, done. Tell the person when a run needs an
+  answer, ends or fails.
+- Opening a finished run starts with what happened, in a few lines.
+
+## First run
+
+- No tour and no opening slides. Help appears where the person is, when they
+  need it, and can be closed and found again.
+- Sign-up asks only what the app needs to start, in 5 steps at most.
+- A setup list sits on the home page: 5 steps at most, each ticked by the app
+  when it is done, with a count ("1 of 3 done") and a way to hide it.
 
 ## A case that is not here
 
