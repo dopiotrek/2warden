@@ -25,7 +25,8 @@ fi
 
 # 4. Dependencies, once per clone.
 [ -d node_modules ] && exit 0
-command -v pnpm >/dev/null 2>&1 || corepack enable >/dev/null 2>&1 || npm i -g pnpm >/dev/null 2>&1
+pinned="$(sed -n 's/.*"packageManager": *"\(pnpm@[0-9][0-9.]*\).*/\1/p' package.json 2>/dev/null)"
+command -v pnpm >/dev/null 2>&1 || corepack enable >/dev/null 2>&1 || { [ -n "$pinned" ] && npm i -g "$pinned" >/dev/null 2>&1; }
 if pnpm install --frozen-lockfile >/tmp/pnpm-install.log 2>&1; then
   echo "Cloud session: dependencies installed. .env files hold empty placeholders and there is no database; say which verify steps could not run."
 else

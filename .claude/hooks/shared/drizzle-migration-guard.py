@@ -12,11 +12,20 @@ import re
 import sys
 from pathlib import Path
 
+NAME = r'(?:"[^"]+"|\w+)'
+TABLE = rf'(?:ONLY\s+)?{NAME}(?:\s*\.\s*{NAME})?'
+
 MIGRATION_PATTERNS = [
     (r'\bDROP\s+TABLE\b', 'DROP TABLE detected - this will delete all data!'),
     (r'\bDROP\s+SCHEMA\b', 'DROP SCHEMA detected - this will delete entire schema!'),
-    (r'\bTRUNCATE\b', 'TRUNCATE detected - this will delete all rows!'),
-    (r'\bDELETE\s+FROM\s+\w+\s*;', 'DELETE without WHERE - this will delete all rows!'),
+    # Not the privilege in REVOKE ... TRUNCATE ON, nor a BEFORE TRUNCATE trigger.
+    (rf'\bTRUNCATE\s+(?!(?:ON|OR|FROM)\b)(?:TABLE\s+)?{TABLE}', 'TRUNCATE detected - this will delete all rows!'),
+    (rf'\bDELETE\s+FROM\s+{TABLE}\s*(?:;|\Z)', 'DELETE without WHERE - this will delete all rows!'),
+    (r'\bDISABLE\s+ROW\s+LEVEL\s+SECURITY\b', 'DISABLE ROW LEVEL SECURITY - customers could see each other\'s data!'),
+    (r'\bDROP\s+POLICY\b', 'DROP POLICY - this removes a tenant isolation rule!'),
+    (r'\bBYPASSRLS\b', 'BYPASSRLS - the role would skip row level security!'),
+    (r'\bDROP\s+(?:TRIGGER|FUNCTION)\b[^;]*audit', 'Dropping an audit trigger or function - the audit trail could be changed!'),
+    (r'\bALTER\s+TABLE\b[^;]*audit[^;]*\bDISABLE\s+TRIGGER\b', 'DISABLE TRIGGER on an audit table - the audit trail could be changed!'),
 ]
 
 SCHEMA_PATTERNS = [
@@ -40,6 +49,12 @@ def is_schema_file(file_path: str) -> bool:
     )
 
 
+def new_text(tool_input: dict) -> str:
+    edits = tool_input.get("edits") or []
+    parts = [tool_input.get("content"), tool_input.get("new_string"), *(e.get("new_string") for e in edits)]
+    return "\n;\n".join(p for p in parts if p)
+
+
 def main():
     try:
         input_data = json.load(sys.stdin)
@@ -51,13 +66,15 @@ def main():
 
     tool_input = input_data.get("tool_input", {})
     file_path = tool_input.get("file_path", "") or tool_input.get("path", "")
-    content = tool_input.get("content", "") or tool_input.get("new_string", "")
+    content = new_text(tool_input)
 
     if not file_path or not content:
         sys.exit(0)
 
     if is_migration_file(file_path):
         patterns = MIGRATION_PATTERNS
+        content = re.sub(r'/\*.*?\*/', ' ', content, flags=re.DOTALL)
+        content = content.replace('--> statement-breakpoint', ';')
     elif is_schema_file(file_path):
         patterns = SCHEMA_PATTERNS
     else:
