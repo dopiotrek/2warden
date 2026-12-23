@@ -1,8 +1,9 @@
 #!/bin/bash
 # Claude Code PreToolUse hook (Edit|Write|MultiEdit): block edits to protected files.
 # Exit 2 = block; stderr goes to Claude as the reason.
+command -v jq >/dev/null 2>&1 || { echo "Blocked: this guard needs jq to read the file name. Ask the user to install jq." >&2; exit 2; }
 in=$(cat)
-f=$(jq -r '.tool_input.file_path // empty' <<<"$in")
+f=$(jq -r '.tool_input.file_path // empty' <<<"$in") || { echo "Blocked: the guard could not read the tool input." >&2; exit 2; }
 [ -z "$f" ] && exit 0
 name=$(basename "$f")
 
