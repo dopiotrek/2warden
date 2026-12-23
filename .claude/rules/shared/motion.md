@@ -94,8 +94,20 @@ Building or reviewing one: the `animate`, `review-animations` and
 
 ## Reduced motion
 
-- Every animated element carries `motion-reduce:transition-none` or
-  `motion-reduce:animate-none` at the usage site.
-- The global `prefers-reduced-motion` guard is a backstop only. It does not
-  replace the variant. It is one of the two sanctioned `!important` uses
-  (see `tailwind.md`).
+Reduced motion removes movement, not feedback. Opacity and colour still
+animate. Position, size and scale change at once.
+
+- An element that only fades or changes colour needs no variant.
+- An enter or exit offset (the `scale` or `translate` of a start or end state)
+  carries `motion-safe:`, so with reduced motion the element only fades.
+- A state that is itself a position or a size (a switch thumb, a panel's width,
+  a chevron, a press) cannot lose its offset. Its transition drops the moving
+  properties: `motion-reduce:transition-none`, or the list of what stays, such
+  as `motion-reduce:transition-[color,background-color,box-shadow]`.
+- A fade that belongs to a movement (text that disappears while its panel
+  closes) goes with the movement.
+- A keyframe animation that moves carries `motion-reduce:animate-none`.
+- Decide this at the usage site. A global `prefers-reduced-motion` guard, where
+  a repo has one, is a backstop only: it never switches off opacity or colour
+  and does not replace the variants. It is one of the two sanctioned
+  `!important` uses (see `tailwind.md`).
