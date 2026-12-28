@@ -25,6 +25,8 @@ paths:
 
 No other top-level folders and no other files at the root. Inside a folder, add subfolders only past ~15 files.
 
+`product/concept.md` may carry the idea pipeline status instead of `living` (`caught`, `proving`, `go`, `parked`, `killed`, `building`, `live`), with `evidence:` and `next test:`. `repos-index` reads them.
+
 Frontmatter on every doc directly in `product/`, `decisions/`, `engineering/`, `specs/` (a subfolder with its own README may keep its own format):
 
 ```yaml
