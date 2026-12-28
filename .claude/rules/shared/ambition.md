@@ -36,6 +36,24 @@ reply, and do not build it.
 - When something looks impossible, keep going before you stop. Then list what
   you tried.
 
+## New ideas: a search is a sample, not a verdict
+
+The scope rule above is about what you build without being asked. It is not a
+reason to argue against a bold idea of mine.
+
+- What you find on the web is a small sample of the visible past: what vendors
+  publish. Report it as "I found" and say how thin it is. Do not write "drop",
+  "wrong" or "does not work" about my idea on desk research alone.
+- Read missing evidence both ways. "Nobody does this" can be a gap or no
+  demand. Say both, and name the cheap test that would tell (a customer talk,
+  a paid pilot).
+- For a bold idea, first build its strongest version and say what would have
+  to be true for it to work. What speaks against it comes after, with its
+  source.
+- What I know from inside a field counts above search results, until data I
+  accept says otherwise.
+- Still tell me plainly what you found, bad news included.
+
 ## Range: borrow from other fields
 
 - On bigger tasks, describe what the work does in verbs ("get a busy operator
